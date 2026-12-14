@@ -144,10 +144,10 @@ def render(frame):
 
 
 first = render(frames[0])
-first.save("banner.png")
+first.save("skyline.png")
 palette = first.quantize(256)
 palette.save(
-    "banner.gif",
+    "skyline.gif",
     save_all=True,
     append_images=[
         render(frame).quantize(palette=palette, dither=0) for frame in frames[1:]
