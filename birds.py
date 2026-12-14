@@ -1,3 +1,5 @@
+from print_effect import print_effect
+
 """Animate ink birds over the original Summit prints."""
 
 import math
@@ -57,15 +59,19 @@ def flock(frame, t, avatar=False):
 
 
 if __name__ == "__main__":
-    sky = sky_only(Image.open("avatar-source.png").convert("RGB"), True)
+    sky = print_effect(
+        sky_only(Image.open("avatar-source.png").convert("RGB"), True), True
+    )
     palette = sky.quantize(48)
     frames = []
     for i in range(48):
         frame = sky.copy()
         flock(frame, i * math.tau / 48, True)
+        if not i:
+            frame.save("poster-avatar.png")
         frames.append(frame.quantize(palette=palette, dither=0))
     frames[0].save(
-        "summit-birds-avatar.gif",
+        "poster-avatar.gif",
         save_all=True,
         append_images=frames[1:],
         duration=140,
