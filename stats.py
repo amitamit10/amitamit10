@@ -76,22 +76,22 @@ if not stack or not links:
 
 svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" width="900" height="126" viewBox="0 0 900 126">',
-    '<rect width="900" height="126" fill="#111530"/>',
-    '<path d="M330 28v70M600 28v70" stroke="#37395c" stroke-width="2"/>',
+    '<rect width="900" height="126" fill="#172e33"/>',
+    '<path d="M330 28v70M600 28v70" stroke="#466061" stroke-width="2"/>',
 ]
 for x, number, label, color in [
-    (165, total, "Contributions · 1 year", "#85f5df"),
-    (465, active, "Active days · 1 year", "#c2b1ff"),
-    (750, repos, "Public repos", "#ffc499"),
+    (165, total, "Contributions · 1 year", "#ffab89"),
+    (465, active, "Active days · 1 year", "#f7edda"),
+    (750, repos, "Public repos", "#bbd4c6"),
 ]:
     svg.append(
-        f'<g text-anchor="middle" font-family="DejaVu Sans, sans-serif"><text x="{x}" y="61" fill="{color}" font-size="45" font-weight="bold">{number:,}</text><text x="{x}" y="97" fill="#edf0ff" font-size="22">{label}</text></g>'
+        f'<g text-anchor="middle" font-family="DejaVu Sans, sans-serif"><text x="{x}" y="61" fill="{color}" font-size="45" font-weight="bold">{number:,}</text><text x="{x}" y="97" fill="#e8e4d8" font-size="22">{label}</text></g>'
     )
 svg.append("</svg>")
 Path("stats.svg").write_text("\n".join(svg) + "\n")
 Path("README.md").write_text(f"""<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="skyline.png">
-  <img src="skyline.gif" alt="Hey, I’m Amit. AI tools, desktop apps, and robotics." width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="summit-static.png">
+  <img src="summit.gif" alt="Amit · AI tools, desktop apps, and robotics." width="100%">
 </picture>
 
 ![{total:,} contributions over {active} active days in the last year · {repos} public repos](stats.svg)
