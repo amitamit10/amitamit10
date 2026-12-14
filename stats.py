@@ -90,8 +90,8 @@ for x, number, label, color in [
 svg.append("</svg>")
 Path("stats.svg").write_text("\n".join(svg) + "\n")
 Path("README.md").write_text(f"""<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="poster-static.png">
-  <img src="poster.gif" alt="Amit · AI tools, desktop apps, and robotics." width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="linen-static.png">
+  <img src="linen.gif" alt="Amit · AI tools, desktop apps, and robotics." width="100%">
 </picture>
 
 ![{total:,} contributions over {active} active days in the last year · {repos} public repos](stats.svg)

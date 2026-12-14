@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="poster-static.png">
-  <img src="poster.gif" alt="Amit · AI tools, desktop apps, and robotics." width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="linen-static.png">
+  <img src="linen.gif" alt="Amit · AI tools, desktop apps, and robotics." width="100%">
 </picture>
 
 ![3,334 contributions over 178 active days in the last year · 44 public repos](stats.svg)

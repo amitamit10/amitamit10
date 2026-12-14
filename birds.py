@@ -68,10 +68,10 @@ if __name__ == "__main__":
         frame = sky.copy()
         flock(frame, i * math.tau / 48, True)
         if not i:
-            frame.save("poster-avatar.png")
+            frame.save("linen-avatar.png")
         frames.append(frame.quantize(palette=palette, dither=0))
     frames[0].save(
-        "poster-avatar.gif",
+        "linen-avatar.gif",
         save_all=True,
         append_images=frames[1:],
         duration=140,

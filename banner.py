@@ -13,9 +13,8 @@ sky = np.clip((rgb[:, :, 0] - 185) / 30, 0, 1) * np.clip(
 # Keep the paper grain, type and ink unchanged.
 strength = np.clip((np.hypot((x - 368) / 455, (y - 203) / 178) - 0.9) * 2, 0, 1)
 strength *= 1 - 0.87 * np.exp(-(((x - 1100) / 320) ** 2))
-strength[(x < 16) | (x >= 1584) | (y < 16) | (y >= 404)] = 0
 alpha = Image.fromarray(
-    (sky * strength * (1 - 0.92 * np.clip((y - 265) / 75, 0, 1)) * 106).astype("uint8")
+    (sky * strength * (1 - 0.92 * np.clip((y - 265) / 75, 0, 1)) * 83).astype("uint8")
 )
 tinted = Image.composite(Image.new("RGB", base.size, "#57716b"), base, alpha)
 palette = Image.new("RGB", (1600, 840))
@@ -44,9 +43,9 @@ for i in range(48):
     flock(frame, t)
     frames.append(frame.quantize(palette=palette, dither=0))
     if not i:
-        frame.save("poster-static.png")
+        frame.save("linen-static.png")
 frames[0].save(
-    "poster.gif",
+    "linen.gif",
     save_all=True,
     append_images=frames[1:],
     duration=140,
