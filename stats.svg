@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="126" viewBox="0 0 900 126">
 <rect width="900" height="126" fill="#111530"/>
 <path d="M330 28v70M600 28v70" stroke="#37395c" stroke-width="2"/>
-<g text-anchor="middle" font-family="DejaVu Sans, sans-serif"><text x="165" y="61" fill="#85f5df" font-size="45" font-weight="bold">3,329</text><text x="165" y="97" fill="#edf0ff" font-size="22">Contributions · 1 year</text></g>
+<g text-anchor="middle" font-family="DejaVu Sans, sans-serif"><text x="165" y="61" fill="#85f5df" font-size="45" font-weight="bold">3,330</text><text x="165" y="97" fill="#edf0ff" font-size="22">Contributions · 1 year</text></g>
 <g text-anchor="middle" font-family="DejaVu Sans, sans-serif"><text x="465" y="61" fill="#c2b1ff" font-size="45" font-weight="bold">178</text><text x="465" y="97" fill="#edf0ff" font-size="22">Active days · 1 year</text></g>
 <g text-anchor="middle" font-family="DejaVu Sans, sans-serif"><text x="750" y="61" fill="#ffc499" font-size="45" font-weight="bold">44</text><text x="750" y="97" fill="#edf0ff" font-size="22">Public repos</text></g>
 </svg>
