@@ -1,7 +1,9 @@
+from birds import sky_only, flock
 from PIL import Image, ImageDraw
 import math, numpy as np
 
 base = Image.open("summit-wide.png").convert("RGB")
+base = sky_only(base)
 rgb = np.asarray(base, dtype=float)
 y, x = np.indices(rgb.shape[:2])
 sky = np.clip((rgb[:, :, 0] - 185) / 30, 0, 1) * np.clip(
@@ -18,8 +20,6 @@ palette = Image.new("RGB", (1600, 840))
 palette.paste(base)
 palette.paste(tinted, (0, 420))
 palette = palette.quantize(96)
-a = base.quantize(palette=palette, dither=0)
-b = tinted.quantize(palette=palette, dither=0)
 frames = []
 for i in range(48):
     t = i * math.tau / 48
@@ -38,13 +38,13 @@ for i in range(48):
             path.append((v + round(6 * math.sin(u * 0.041 + v * 0.021 + t)), round(u)))
         d.line(path, 1)
     mask = mask.resize(base.size, 0)
-    frame = a.copy()
-    frame.paste(b, mask=mask)
-    frames.append(frame)
+    frame = Image.composite(tinted, base, mask)
+    flock(frame, t)
+    frames.append(frame.quantize(palette=palette, dither=0))
     if not i:
-        Image.composite(tinted, base, mask).save("summit-static.png")
+        frame.save("flight-static.png")
 frames[0].save(
-    "summit.gif",
+    "flight.gif",
     save_all=True,
     append_images=frames[1:],
     duration=140,
