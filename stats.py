@@ -1,24 +1,51 @@
 """Refresh the profile from GitHub's contribution calendar and public repositories."""
 
 from collections import Counter
+from datetime import date
+from html.parser import HTMLParser
 import json
 import re
 from urllib.request import urlopen
 from pathlib import Path
 
+
+class Contributions(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.days = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "td":
+            return
+        cell = dict(attrs)
+        day, level = cell.get("data-date"), cell.get("data-level")
+        if day and level in ("0", "1", "2", "3", "4"):
+            self.days[date.fromisoformat(day)] = level
+
+    def active_days(self):
+        # GitHub aligns the first column to a week boundary. The final
+        # column fills up through today, for a maximum of 53 full weeks.
+        dates = sorted(self.days)
+        if (
+            not 365 <= len(dates) <= 53 * 7
+            or (dates[-1] - dates[0]).days != len(dates) - 1
+        ):
+            raise ValueError("Incomplete public calendar")
+        return sum(level != "0" for level in self.days.values())
+
+
 with urlopen(
     "https://github.com/users/amitamit10/contributions", timeout=30
 ) as response:
     calendar = response.read().decode()
-levels = re.findall(r'<td[^>]+data-date="[^"]+"[^>]+data-level="(\d)"', calendar)
-if not 365 <= len(levels) <= 367:
-    raise ValueError("Incomplete public calendar")
+contributions = Contributions()
+contributions.feed(calendar)
+active = contributions.active_days()
 total = int(
     re.search(r"([0-9,]+)\s+contributions?\s+in the last year", calendar)
     .group(1)
     .replace(",", "")
 )
-active = sum(level != "0" for level in levels)
 # Use only public metadata. Paginate instead of truncating at 100 repos.
 projects = []
 repos = 0
