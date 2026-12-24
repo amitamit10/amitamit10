@@ -3,8 +3,8 @@
   <img src="linen.gif" alt="Amit · AI tools, desktop apps, and robotics." width="100%">
 </picture>
 
-![3,366 contributions over 185 active days in the last year · 45 public repos](stats.svg)
+![3,373 contributions over 186 active days in the last year · 46 public repos](stats.svg)
 
 **Tech stack** &nbsp; Python · JavaScript · TypeScript · MCP · GTK 4 · Next.js
 
-**Recent pushes** &nbsp; [summit-live](https://github.com/amitamit10/summit-live) · [telgrambot](https://github.com/amitamit10/telgrambot) · [hermes-token-stats](https://github.com/amitamit10/hermes-token-stats)
+**Recent pushes** &nbsp; [galaxy-control-center](https://github.com/amitamit10/galaxy-control-center) · [summit-live](https://github.com/amitamit10/summit-live) · [telgrambot](https://github.com/amitamit10/telgrambot)
