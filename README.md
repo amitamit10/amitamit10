@@ -3,7 +3,7 @@
   <img src="linen.gif" alt="Amit · AI tools, desktop apps, and robotics." width="100%">
 </picture>
 
-![3,687 contributions over 191 active days in the last year · 46 public repos](stats.svg)
+![3,823 contributions over 192 active days in the last year · 46 public repos](stats.svg)
 
 **Tech stack** &nbsp; Python · JavaScript · TypeScript · MCP · GTK 4 · Next.js
 
